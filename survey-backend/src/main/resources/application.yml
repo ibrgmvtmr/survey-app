@@ -1,0 +1,42 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/surveydb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 20
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+
+app:
+  jwt:
+    secret: survey-app-256-bit-secret-key-for-development-only-change-in-production!!
+    expiration-ms: 86400000
+
+server:
+  port: 8080
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.surveyapp: DEBUG
+    org.springframework.security: INFO
